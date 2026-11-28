@@ -26,15 +26,12 @@ curl \
 
 curl \
     -sSfL \
-    --output kubelet.service \
-    "https://raw.githubusercontent.com/kubernetes/release/$KUBERNETES_RELEASE/cmd/krel/templates/latest/kubelet/kubelet.service"
-
-curl \
-    -sSfL \
-    --output 10-kubeadm.conf \
-    "https://raw.githubusercontent.com/kubernetes/release/$KUBERNETES_RELEASE/cmd/krel/templates/latest/kubeadm/10-kubeadm.conf"
+    --remote-header-name \
+    --remote-name-all \
+    "https://raw.githubusercontent.com/kubernetes/release/$KUBERNETES_RELEASE/cmd/krel/templates/latest/"{kubeadm/10-kubeadm.conf,kubelet/kubelet.env,kubelet/kubelet.service}
 
 install -d -m0700 "$DESTDIR/etc/kubernetes/manifests"
+install -D -m0644 -T kubelet.env "$DESTDIR/etc/sysconfig/kubelet"
 install -D -m0755 -t "$DESTDIR/usr/bin" kubeadm kubectl kubelet
 install -D -m0644 -t "$DESTDIR/usr/lib/systemd/system" kubelet.service
 install -D -m0644 -t "$DESTDIR/usr/lib/systemd/system/kubelet.service.d" 10-kubeadm.conf
