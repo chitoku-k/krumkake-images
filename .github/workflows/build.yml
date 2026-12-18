@@ -27,7 +27,7 @@ jobs:
       fail-fast: false
       matrix:
         kubernetes:
-          - version: v1.37.4
+          - version: v1.38.0
             release: v0.24.1
         base:
           - name: Arch Linux
